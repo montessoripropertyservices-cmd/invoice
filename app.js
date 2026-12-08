@@ -2787,10 +2787,9 @@ function renderCheckReceiptsEntries() {
                 <label class="field-group">
                   <span>Total</span>
                   <input
-                    type="number"
+                    type="text"
                     inputmode="decimal"
-                    min="0"
-                    step="0.01"
+                    autocomplete="off"
                     data-review-receipt-total="${safeId}"
                     value="${safeTotalValue}"
                   />
@@ -5512,8 +5511,10 @@ async function saveReviewedPurchase(entryId) {
     return;
   }
 
-  if (!totalInput?.value) {
-    setCheckReceiptsStatus("Please confirm the total before saving.", "error");
+  const totalValue = String(totalInput?.value || "").trim();
+
+  if (!/^\d+(?:\.\d{1,2})?$/.test(totalValue) || !Number.isFinite(Number(totalValue))) {
+    setCheckReceiptsStatus("Enter a valid total with up to two decimal places.", "error");
     return;
   }
 
@@ -5534,7 +5535,7 @@ async function saveReviewedPurchase(entryId) {
     location: locationInput.value,
     relatedReference: entry.relatedReference || "",
     receipts: entry.receipts || [],
-    total: Number(totalInput.value || 0),
+    total: Number(totalValue),
     analysisText: entry.analysisText || "",
     notes,
     quickbooksInvoiceNumber: entry.quickbooksInvoiceNumber || "",

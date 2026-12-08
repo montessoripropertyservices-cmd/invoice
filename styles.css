@@ -1238,7 +1238,7 @@ input[type="file"]::file-selector-button {
   min-width: 0;
 }
 
-.entry-select-row input {
+.entry-select-row > input[type="checkbox"] {
   width: 28px;
   height: 28px;
   margin-top: 4px;
@@ -1296,8 +1296,29 @@ input[type="file"]::file-selector-button {
 
 .receipt-review-fields {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-top: 8px;
+  width: 100%;
+}
+
+.receipt-review-card .entry-meta {
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+.receipt-review-fields input,
+.receipt-review-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 76px;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  font-weight: 700;
+}
+
+.receipt-review-fields input[type="date"] {
+  min-height: 88px;
+  font-size: clamp(1.3rem, 4vw, 1.65rem);
 }
 
 .receipt-note-field textarea {
