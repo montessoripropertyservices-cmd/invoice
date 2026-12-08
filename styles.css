@@ -1388,6 +1388,49 @@ body.receipt-viewer-open {
   width: 100%;
 }
 
+.receipt-copy-field,
+.receipt-link-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.receipt-copy-field .field-group,
+.receipt-link-row a {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.receipt-copy-button {
+  min-width: 145px;
+  min-height: 76px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.receipt-link-list {
+  display: grid;
+  gap: 12px;
+}
+
+.receipt-link-row {
+  align-items: center;
+}
+
+@media (max-width: 600px) {
+  .receipt-copy-field,
+  .receipt-link-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .receipt-copy-button {
+    width: 100%;
+    min-height: 62px;
+  }
+}
+
 .receipt-review-card .entry-meta {
   width: 100%;
   flex: 1 1 auto;

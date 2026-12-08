@@ -2750,12 +2750,12 @@ function renderCheckReceiptsEntries() {
       const safeId = escapeHtml(entry.id);
       const receiptImage = (entry.receipts || []).find((item) => item.url)?.url || "";
       const receipts = (entry.receipts || [])
-        .map((item) =>
+        .map((item, index) =>
           item.url
-            ? `<a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.name)}</a>`
+            ? `<div class="receipt-link-row"><a href="${escapeHtml(item.url)}" target="_blank" rel="noreferrer">${escapeHtml(item.name)}</a><button class="back-button receipt-copy-button" type="button" data-copy-receipt-image-index="${index}" data-receipt-id="${safeId}">Copy Link</button></div>`
             : escapeHtml(item.name)
         )
-        .join("<br />");
+        .join("");
       const analysisText = escapeHtml(entry.analysisText || "No analysis found yet.");
       const safeDisplayDate = escapeHtml(formatDisplayDate(entry.date));
       const safeLocation = escapeHtml(formatLocationDisplay(entry.location) || "No location yet");
@@ -2784,26 +2784,9 @@ function renderCheckReceiptsEntries() {
                 <pre class="receipt-analysis-output">${analysisText}</pre>
               </div>
               <div class="receipt-review-fields">
-                <label class="field-group">
-                  <span>Date</span>
-                  <input type="date" data-review-receipt-date="${safeId}" value="${safeDateValue}" />
-                </label>
-                <label class="field-group">
-                  <span>Location</span>
-                  <select data-review-receipt-location="${safeId}">
-                    ${buildLocationOptions(entry.location || "")}
-                  </select>
-                </label>
-                <label class="field-group">
-                  <span>Total</span>
-                  <input
-                    type="text"
-                    inputmode="decimal"
-                    autocomplete="off"
-                    data-review-receipt-total="${safeId}"
-                    value="${safeTotalValue}"
-                  />
-                </label>
+                <div class="receipt-copy-field"><label class="field-group"><span>Date</span><input type="date" data-review-receipt-date="${safeId}" value="${safeDateValue}" /></label><button class="back-button receipt-copy-button" type="button" data-copy-receipt-field="date" data-receipt-id="${safeId}">Copy Date</button></div>
+                <div class="receipt-copy-field"><label class="field-group"><span>Location</span><select data-review-receipt-location="${safeId}">${buildLocationOptions(entry.location || "")}</select></label><button class="back-button receipt-copy-button" type="button" data-copy-receipt-field="location" data-receipt-id="${safeId}">Copy Location</button></div>
+                <div class="receipt-copy-field"><label class="field-group"><span>Total</span><input type="text" inputmode="decimal" autocomplete="off" data-review-receipt-total="${safeId}" value="${safeTotalValue}" /></label><button class="back-button receipt-copy-button" type="button" data-copy-receipt-field="total" data-receipt-id="${safeId}">Copy Total</button></div>
                 <label class="field-group receipt-note-field">
                   <span>Notes</span>
                   <textarea data-review-receipt-notes="${safeId}" rows="4" placeholder="Type or dictate notes">${safeNotes}</textarea>
@@ -2813,7 +2796,7 @@ function renderCheckReceiptsEntries() {
                 <button class="submit-button" type="button" data-dictate-receipt-note="${safeId}">Dictate Note</button>
                 <button class="back-button archive-button" type="button" data-clear-receipt-note="${safeId}">Clear Note</button>
               </div>
-              <div class="entry-attachments"><strong>Receipt Links</strong><span>${receipts || "None"}</span></div>
+              <div class="entry-attachments"><strong>Receipt Links</strong><div class="receipt-link-list">${receipts || "None"}</div></div>
             </div>
           </div>
           <div class="entry-inline-actions">
@@ -5500,28 +5483,7 @@ function getReviewReceiptField(entryId, fieldName) {
   return checkReceiptsList.querySelector(`[data-review-receipt-${fieldName}="${entryId}"]`);
 }
 
-async function copyPurchaseInfo(entryId) {
-  const entry = purchaseEntriesCache.find((item) => item.id === entryId);
-  const status = checkReceiptsList.querySelector(`[data-review-save-status="${entryId}"]`);
-
-  if (!entry || !status) {
-    return;
-  }
-
-  const imageUrls = (entry.receipts || []).map((receipt) => receipt.url).filter(Boolean);
-
-  if (!imageUrls.length) {
-    setStatusMessage(status, "This receipt has no online image link to copy.", "warning");
-    return;
-  }
-
-  const textToCopy = [
-    `Date: ${formatShortDate(entry.date)}`,
-    `Location: ${formatLocationDisplay(entry.location) || "Not set"}`,
-    `Total: ${formatCurrency(entry.total)}`,
-    ...imageUrls.map((url, index) => `Receipt image${imageUrls.length > 1 ? ` ${index + 1}` : ""}: ${url}`),
-  ].join("\n");
-
+async function writePurchaseCopyText(textToCopy) {
   let copied = false;
 
   try {
@@ -5551,13 +5513,58 @@ async function copyPurchaseInfo(entryId) {
     copyField.remove();
   }
 
-  setStatusMessage(
-    status,
-    copied
-      ? "Purchase info copied. Save any edits before copying them."
-      : "Could not copy automatically. Please try again.",
-    copied ? "success" : "error"
-  );
+  return copied;
+}
+
+async function copyPurchaseField(entryId, fieldName, imageIndex) {
+  const entry = purchaseEntriesCache.find((item) => item.id === entryId);
+  const status = checkReceiptsList.querySelector(`[data-review-save-status="${entryId}"]`);
+  if (!entry || !status) return;
+
+  let value = "";
+  let label = "";
+  if (fieldName === "image") {
+    value = entry.receipts?.[imageIndex]?.url || "";
+    label = "image link";
+  } else if (fieldName === "date") {
+    const date = getReviewReceiptField(entryId, "date")?.value;
+    value = date ? formatShortDate(date) : "";
+    label = "date";
+  } else if (fieldName === "location") {
+    value = formatLocationDisplay(getReviewReceiptField(entryId, "location")?.value || "");
+    label = "location";
+  } else if (fieldName === "total") {
+    const amount = getReviewReceiptField(entryId, "total")?.value.trim();
+    value = amount && Number.isFinite(Number(amount)) ? formatCurrency(Number(amount)) : "";
+    label = "total";
+  }
+
+  if (!value) {
+    setStatusMessage(status, `No ${label || "value"} is available to copy.`, "warning");
+    return;
+  }
+  const copied = await writePurchaseCopyText(value);
+  setStatusMessage(status, copied ? `Copied ${label}. Save any edits to record them.` : "Could not copy automatically. Please try again.", copied ? "success" : "error");
+}
+
+async function copyPurchaseInfo(entryId) {
+  const entry = purchaseEntriesCache.find((item) => item.id === entryId);
+  const status = checkReceiptsList.querySelector(`[data-review-save-status="${entryId}"]`);
+  if (!entry || !status) return;
+
+  const imageUrls = (entry.receipts || []).map((receipt) => receipt.url).filter(Boolean);
+  if (!imageUrls.length) {
+    setStatusMessage(status, "This receipt has no online image link to copy.", "warning");
+    return;
+  }
+  const textToCopy = [
+    `Date: ${formatShortDate(entry.date)}`,
+    `Location: ${formatLocationDisplay(entry.location) || "Not set"}`,
+    `Total: ${formatCurrency(entry.total)}`,
+    ...imageUrls.map((url, index) => `Receipt image${imageUrls.length > 1 ? ` ${index + 1}` : ""}: ${url}`),
+  ].join("\n");
+  const copied = await writePurchaseCopyText(textToCopy);
+  setStatusMessage(status, copied ? "Purchase info copied. Save any edits before copying them." : "Could not copy automatically. Please try again.", copied ? "success" : "error");
 }
 
 async function saveReviewedPurchase(entryId) {
@@ -7111,6 +7118,8 @@ checkReceiptsList.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view-receipt]");
   const saveButton = event.target.closest("[data-save-receipt-id]");
   const copyButton = event.target.closest("[data-copy-receipt-id]");
+  const copyFieldButton = event.target.closest("[data-copy-receipt-field]");
+  const copyImageButton = event.target.closest("[data-copy-receipt-image-index]");
   const deleteButton = event.target.closest("[data-delete-receipt-id]");
   const dictateButton = event.target.closest("[data-dictate-receipt-note]");
   const clearButton = event.target.closest("[data-clear-receipt-note]");
@@ -7135,6 +7144,18 @@ checkReceiptsList.addEventListener("click", (event) => {
   if (copyButton) {
     event.preventDefault();
     copyPurchaseInfo(copyButton.dataset.copyReceiptId);
+    return;
+  }
+
+  if (copyFieldButton) {
+    event.preventDefault();
+    copyPurchaseField(copyFieldButton.dataset.receiptId, copyFieldButton.dataset.copyReceiptField);
+    return;
+  }
+
+  if (copyImageButton) {
+    event.preventDefault();
+    copyPurchaseField(copyImageButton.dataset.receiptId, "image", Number(copyImageButton.dataset.copyReceiptImageIndex));
     return;
   }
 
