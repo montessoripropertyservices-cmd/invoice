@@ -162,6 +162,14 @@ const archiveReceiptsButton = document.getElementById("archive-receipts-button")
 const checkReceiptsStatus = document.getElementById("check-receipts-status");
 const checkReceiptsDashboard = document.getElementById("check-receipts-dashboard");
 const checkReceiptsList = document.getElementById("check-receipts-list");
+const receiptViewer = document.getElementById("receipt-viewer");
+const receiptViewerImage = document.getElementById("receipt-viewer-image");
+const receiptViewerScroll = document.getElementById("receipt-viewer-scroll");
+const receiptViewerZoomLabel = document.getElementById("receipt-viewer-zoom-label");
+const receiptViewerCloseButton = document.getElementById("receipt-viewer-close");
+const receiptViewerZoomInButton = document.getElementById("receipt-viewer-zoom-in");
+const receiptViewerZoomOutButton = document.getElementById("receipt-viewer-zoom-out");
+const receiptViewerResetButton = document.getElementById("receipt-viewer-reset");
 const syncTicketsButton = document.getElementById("sync-tickets-button");
 const ticketSearchInput = document.getElementById("ticket-search-input");
 const ticketsFilterButton = document.getElementById("tickets-filter-button");
@@ -248,6 +256,8 @@ let recordedDayDates = new Set();
 let purchaseSupabaseReady = null;
 let dayEntriesCache = [];
 let purchaseEntriesCache = [];
+let receiptViewerZoom = 1;
+let receiptViewerReturnFocus = null;
 let archivedItemsCache = [];
 let hoursDashboardExpanded = false;
 let recordDayCompleted = false;
@@ -2766,7 +2776,7 @@ function renderCheckReceiptsEntries() {
               ${entry.quickbooksInvoiceNumber ? `<p>QuickBooks Invoice #: ${safeInvoice}</p>` : ""}
               ${
                 receiptImage
-                  ? `<img class="receipt-preview-image" src="${escapeHtml(receiptImage)}" alt="Receipt uploaded on ${safeDisplayDate}" />`
+                  ? `<button class="receipt-preview-button" type="button" data-view-receipt="${escapeHtml(receiptImage)}" aria-label="Open receipt picture from ${safeDisplayDate}"><img class="receipt-preview-image" src="${escapeHtml(receiptImage)}" alt="Receipt uploaded on ${safeDisplayDate}" /><span>Tap picture to enlarge</span></button>`
                   : ""
               }
               <div class="analysis-block receipt-review-analysis">
@@ -2810,6 +2820,7 @@ function renderCheckReceiptsEntries() {
             <button class="submit-button" type="button" data-save-receipt-id="${safeId}">Save Receipt</button>
             <button class="back-button archive-button" type="button" data-delete-receipt-id="${safeId}">Delete Receipt</button>
           </div>
+          <p class="save-status hidden" data-review-save-status="${safeId}" aria-live="polite"></p>
         </section>
       `;
     })
@@ -3952,7 +3963,7 @@ async function loadCheckReceiptsEntries() {
               (Array.isArray(entry.receipt_files) && entry.receipt_files.length
                 ? entry.receipt_files
                 : localEntry?.receipts) || [],
-            total: Number(entry.receipt_total || localEntry?.total || 0),
+            total: Number(entry.receipt_total ?? localEntry?.total ?? 0),
             analysisText: parsedReceiptText.analysisText || localEntry?.analysisText || "",
             notes: parsedReceiptText.notes || localEntry?.notes || "",
             archivedAt: entry.archived_at || localEntry?.archivedAt || null,
@@ -5543,24 +5554,102 @@ async function saveReviewedPurchase(entryId) {
     archivedAt: entry.archivedAt || null,
   };
 
+  const saveButton = checkReceiptsList.querySelector(`[data-save-receipt-id="${entryId}"]`);
+  if (saveButton) {
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+  }
+
   try {
-    const previousReceipts = editingPurchaseExistingReceipts;
-    editingPurchaseExistingReceipts = Array.isArray(entry.receipts) ? [...entry.receipts] : [];
-    const saveResult = await savePurchaseToSupabase(payload);
-    editingPurchaseExistingReceipts = previousReceipts;
-    const savedPurchase = buildLocalPurchaseEntry(
-      { ...payload, receipts: saveResult.receipts || payload.receipts },
-      saveResult
+    let confirmedPayload = payload;
+
+    if (canUseSupabaseSession() && isUuid(entry.id)) {
+      const { data, error } = await supabaseClient
+        .from("purchase_entries")
+        .update({
+          purchase_date: payload.date,
+          location: payload.location,
+          receipt_total: payload.total,
+          receipt_text: serializePurchaseReceiptText(payload),
+        })
+        .eq("id", entry.id)
+        .select("id, purchase_date, location, receipt_total, receipt_text")
+        .maybeSingle();
+
+      if (error) {
+        throw error;
+      }
+
+      if (!data || Number(data.receipt_total) !== payload.total) {
+        throw new Error("The purchase update was not confirmed by Supabase.");
+      }
+
+      const savedText = parsePurchaseReceiptText(data.receipt_text);
+      confirmedPayload = {
+        ...payload,
+        date: data.purchase_date,
+        location: data.location || "",
+        total: Number(data.receipt_total),
+        analysisText: savedText.analysisText,
+        notes: savedText.notes,
+      };
+    }
+
+    replaceEditedPurchaseEntry(entry.id, buildLocalPurchaseEntry(confirmedPayload, { id: entry.id }));
+    renderCheckReceiptsEntries();
+    const savedStatus = checkReceiptsList.querySelector(`[data-review-save-status="${entryId}"]`);
+    if (savedStatus) {
+      setStatusMessage(savedStatus, `Saved total: ${formatCurrency(confirmedPayload.total)}`, "success");
+    }
+    setCheckReceiptsStatus(
+      canUseSupabaseSession() && isUuid(entry.id)
+        ? `Purchase saved online with total ${formatCurrency(confirmedPayload.total)}.`
+        : "Purchase saved on this device only. Check your Supabase connection before invoicing.",
+      canUseSupabaseSession() && isUuid(entry.id) ? "success" : "warning"
     );
-    replaceEditedPurchaseEntry(entry.id, savedPurchase);
-    await loadCheckReceiptsEntries();
-    setCheckReceiptsStatus("Purchase details saved.", "success");
   } catch (error) {
     console.error(error);
-    replaceEditedPurchaseEntry(entry.id, buildLocalPurchaseEntry(payload, { id: entry.id }));
-    await loadCheckReceiptsEntries();
-    setCheckReceiptsStatus(getPurchaseSaveErrorMessage(error), "error");
+    const failedStatus = checkReceiptsList.querySelector(`[data-review-save-status="${entryId}"]`);
+    if (failedStatus) {
+      setStatusMessage(failedStatus, "The change did not save online. Please try again.", "error");
+    }
+    setCheckReceiptsStatus(
+      `The purchase change was not saved online. ${error?.message || "Please try again."}`,
+      "error"
+    );
+  } finally {
+    if (saveButton?.isConnected) {
+      saveButton.disabled = false;
+      saveButton.textContent = "Save Receipt";
+    }
   }
+}
+
+function setReceiptViewerZoom(nextZoom) {
+  receiptViewerZoom = Math.min(4, Math.max(1, nextZoom));
+  receiptViewerImage.style.width = `${receiptViewerZoom * 100}%`;
+  receiptViewerImage.classList.toggle("is-zoomed", receiptViewerZoom > 1);
+  receiptViewerZoomLabel.textContent = `${Math.round(receiptViewerZoom * 100)}%`;
+  receiptViewerZoomOutButton.disabled = receiptViewerZoom === 1;
+  receiptViewerZoomInButton.disabled = receiptViewerZoom === 4;
+}
+
+function openReceiptViewer(imageUrl, trigger) {
+  receiptViewerReturnFocus = trigger;
+  receiptViewerImage.src = imageUrl;
+  receiptViewer.classList.remove("hidden");
+  document.body.classList.add("receipt-viewer-open");
+  setReceiptViewerZoom(1);
+  receiptViewerScroll.scrollTo(0, 0);
+  receiptViewerCloseButton.focus();
+}
+
+function closeReceiptViewer() {
+  receiptViewer.classList.add("hidden");
+  document.body.classList.remove("receipt-viewer-open");
+  receiptViewerImage.removeAttribute("src");
+  receiptViewerReturnFocus?.focus();
+  receiptViewerReturnFocus = null;
 }
 
 function focusReceiptNotesField(entryId) {
@@ -6958,10 +7047,16 @@ ticketSearchInput.addEventListener("input", () => {
 });
 retrieveArchivedButton.addEventListener("click", retrieveSelectedArchivedItems);
 checkReceiptsList.addEventListener("click", (event) => {
+  const viewButton = event.target.closest("[data-view-receipt]");
   const saveButton = event.target.closest("[data-save-receipt-id]");
   const deleteButton = event.target.closest("[data-delete-receipt-id]");
   const dictateButton = event.target.closest("[data-dictate-receipt-note]");
   const clearButton = event.target.closest("[data-clear-receipt-note]");
+
+  if (viewButton) {
+    openReceiptViewer(viewButton.dataset.viewReceipt, viewButton);
+    return;
+  }
 
   if (deleteButton) {
     event.preventDefault();
@@ -6984,6 +7079,40 @@ checkReceiptsList.addEventListener("click", (event) => {
   if (clearButton) {
     event.preventDefault();
     clearReceiptNote(clearButton.dataset.clearReceiptNote);
+  }
+});
+receiptViewerCloseButton.addEventListener("click", closeReceiptViewer);
+receiptViewerZoomInButton.addEventListener("click", () => setReceiptViewerZoom(receiptViewerZoom + 0.5));
+receiptViewerZoomOutButton.addEventListener("click", () => setReceiptViewerZoom(receiptViewerZoom - 0.5));
+receiptViewerResetButton.addEventListener("click", () => {
+  setReceiptViewerZoom(1);
+  receiptViewerScroll.scrollTo(0, 0);
+});
+receiptViewer.addEventListener("click", (event) => {
+  if (event.target === receiptViewer) {
+    closeReceiptViewer();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (receiptViewer.classList.contains("hidden")) {
+    return;
+  }
+
+  if (event.key === "Escape") {
+    closeReceiptViewer();
+    return;
+  }
+
+  if (event.key === "Tab") {
+    const controls = [...receiptViewer.querySelectorAll("button:not(:disabled)")];
+    const nextControl = event.shiftKey ? controls.at(-1) : controls[0];
+
+    if (!receiptViewer.contains(document.activeElement) ||
+      (event.shiftKey && document.activeElement === controls[0]) ||
+      (!event.shiftKey && document.activeElement === controls.at(-1))) {
+      event.preventDefault();
+      nextControl?.focus();
+    }
   }
 });
 checkReceiptsList.addEventListener("change", (event) => {

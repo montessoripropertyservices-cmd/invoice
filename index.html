@@ -901,6 +901,21 @@ No analysis yet.
         </div>
       </div>
 
+      <div id="receipt-viewer" class="receipt-viewer hidden" role="dialog" aria-modal="true" aria-label="Receipt picture">
+        <div class="receipt-viewer-toolbar">
+          <button id="receipt-viewer-close" class="back-button" type="button">Close</button>
+          <div class="receipt-viewer-zoom-actions">
+            <button id="receipt-viewer-zoom-out" class="back-button" type="button" aria-label="Zoom out">-</button>
+            <span id="receipt-viewer-zoom-label" aria-live="polite">100%</span>
+            <button id="receipt-viewer-zoom-in" class="back-button" type="button" aria-label="Zoom in">+</button>
+            <button id="receipt-viewer-reset" class="back-button" type="button">Reset</button>
+          </div>
+        </div>
+        <div id="receipt-viewer-scroll" class="receipt-viewer-scroll">
+          <img id="receipt-viewer-image" alt="Enlarged receipt" />
+        </div>
+      </div>
+
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
