@@ -2818,6 +2818,7 @@ function renderCheckReceiptsEntries() {
           </div>
           <div class="entry-inline-actions">
             <button class="submit-button" type="button" data-save-receipt-id="${safeId}">Save Receipt</button>
+            <button class="back-button" type="button" data-copy-receipt-id="${safeId}">Copy Info</button>
             <button class="back-button archive-button" type="button" data-delete-receipt-id="${safeId}">Delete Receipt</button>
           </div>
           <p class="save-status hidden" data-review-save-status="${safeId}" aria-live="polite"></p>
@@ -5499,6 +5500,66 @@ function getReviewReceiptField(entryId, fieldName) {
   return checkReceiptsList.querySelector(`[data-review-receipt-${fieldName}="${entryId}"]`);
 }
 
+async function copyPurchaseInfo(entryId) {
+  const entry = purchaseEntriesCache.find((item) => item.id === entryId);
+  const status = checkReceiptsList.querySelector(`[data-review-save-status="${entryId}"]`);
+
+  if (!entry || !status) {
+    return;
+  }
+
+  const imageUrls = (entry.receipts || []).map((receipt) => receipt.url).filter(Boolean);
+
+  if (!imageUrls.length) {
+    setStatusMessage(status, "This receipt has no online image link to copy.", "warning");
+    return;
+  }
+
+  const textToCopy = [
+    `Date: ${formatShortDate(entry.date)}`,
+    `Location: ${formatLocationDisplay(entry.location) || "Not set"}`,
+    `Total: ${formatCurrency(entry.total)}`,
+    ...imageUrls.map((url, index) => `Receipt image${imageUrls.length > 1 ? ` ${index + 1}` : ""}: ${url}`),
+  ].join("\n");
+
+  let copied = false;
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(textToCopy);
+      copied = true;
+    }
+  } catch (_error) {
+    // Some mobile browsers expose the clipboard API but reject writes.
+  }
+
+  if (!copied) {
+    const copyField = document.createElement("textarea");
+    copyField.value = textToCopy;
+    copyField.style.position = "fixed";
+    copyField.style.opacity = "0";
+    document.body.appendChild(copyField);
+    copyField.focus();
+    copyField.select();
+
+    try {
+      copied = document.execCommand("copy");
+    } catch (_error) {
+      copied = false;
+    }
+
+    copyField.remove();
+  }
+
+  setStatusMessage(
+    status,
+    copied
+      ? "Purchase info copied. Save any edits before copying them."
+      : "Could not copy automatically. Please try again.",
+    copied ? "success" : "error"
+  );
+}
+
 async function saveReviewedPurchase(entryId) {
   const entry = purchaseEntriesCache.find((item) => item.id === entryId);
 
@@ -7049,6 +7110,7 @@ retrieveArchivedButton.addEventListener("click", retrieveSelectedArchivedItems);
 checkReceiptsList.addEventListener("click", (event) => {
   const viewButton = event.target.closest("[data-view-receipt]");
   const saveButton = event.target.closest("[data-save-receipt-id]");
+  const copyButton = event.target.closest("[data-copy-receipt-id]");
   const deleteButton = event.target.closest("[data-delete-receipt-id]");
   const dictateButton = event.target.closest("[data-dictate-receipt-note]");
   const clearButton = event.target.closest("[data-clear-receipt-note]");
@@ -7067,6 +7129,12 @@ checkReceiptsList.addEventListener("click", (event) => {
   if (saveButton) {
     event.preventDefault();
     saveReviewedPurchase(saveButton.dataset.saveReceiptId);
+    return;
+  }
+
+  if (copyButton) {
+    event.preventDefault();
+    copyPurchaseInfo(copyButton.dataset.copyReceiptId);
     return;
   }
 

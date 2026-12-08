@@ -1,20 +1,20 @@
 :root {
-  --bg: #1b3225;
-  --panel: rgba(53, 80, 61, 0.97);
-  --panel-strong: #496b52;
-  --ink: #fbf8ec;
-  --muted: #e1eadc;
-  --accent: #a8e6ad;
-  --accent-deep: #bff1bd;
-  --cream: #fbf8ec;
-  --forest: #183326;
-  --moss: #315b40;
-  --sage: #82c995;
-  --line: rgba(220, 246, 220, 0.3);
+  --bg: #f3f5f6;
+  --panel: rgba(255, 255, 255, 0.98);
+  --panel-strong: #f8faf9;
+  --ink: #26343b;
+  --muted: #50616a;
+  --accent: #286d82;
+  --accent-deep: #225b70;
+  --cream: #26343b;
+  --forest: #26343b;
+  --moss: #dbe9e7;
+  --sage: #a9ced9;
+  --line: #d8e2e5;
   --surface-ink: #111611;
   --surface-muted: #4d564d;
   --surface-soft: #dcd3c3;
-  --shadow: 0 24px 60px rgba(5, 23, 12, 0.27);
+  --shadow: 0 20px 48px rgba(41, 61, 72, 0.12);
   --radius-xl: 28px;
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -29,9 +29,9 @@ html {
   min-height: 100%;
   background-color: var(--bg);
   background:
-    radial-gradient(circle at top left, rgba(142, 219, 151, 0.25), transparent 34%),
-    radial-gradient(circle at 85% 20%, rgba(243, 238, 210, 0.13), transparent 27%),
-    linear-gradient(180deg, #294b35 0%, #1b3225 100%);
+    radial-gradient(circle at top left, rgba(202, 224, 237, 0.54), transparent 34%),
+    radial-gradient(circle at 85% 20%, rgba(251, 229, 203, 0.4), transparent 27%),
+    linear-gradient(180deg, #f7f9f9 0%, #edf1f3 100%);
 }
 
 body {
@@ -43,9 +43,9 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   background:
-    radial-gradient(circle at top left, rgba(142, 219, 151, 0.25), transparent 34%),
-    radial-gradient(circle at 85% 20%, rgba(243, 238, 210, 0.13), transparent 27%),
-    linear-gradient(180deg, #294b35 0%, #1b3225 100%);
+    radial-gradient(circle at top left, rgba(202, 224, 237, 0.54), transparent 34%),
+    radial-gradient(circle at 85% 20%, rgba(251, 229, 203, 0.4), transparent 27%),
+    linear-gradient(180deg, #f7f9f9 0%, #edf1f3 100%);
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -57,9 +57,9 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at top left, rgba(142, 219, 151, 0.25), transparent 34%),
-    radial-gradient(circle at 85% 20%, rgba(243, 238, 210, 0.13), transparent 27%),
-    linear-gradient(180deg, #294b35 0%, #1b3225 100%);
+    radial-gradient(circle at top left, rgba(202, 224, 237, 0.54), transparent 34%),
+    radial-gradient(circle at 85% 20%, rgba(251, 229, 203, 0.4), transparent 27%),
+    linear-gradient(180deg, #f7f9f9 0%, #edf1f3 100%);
   pointer-events: none;
   z-index: -1;
 }
@@ -1272,6 +1272,8 @@ input[type="file"]::file-selector-button {
 
 .entry-inline-actions {
   display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
   justify-content: flex-end;
   margin-top: 4px;
   min-width: 0;
@@ -1287,7 +1289,7 @@ input[type="file"]::file-selector-button {
   object-fit: contain;
   border-radius: var(--radius-lg);
   background: rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(77, 155, 102, 0.14);
+  border: 1px solid #d8e2e5;
 }
 
 .receipt-preview-button {
@@ -2151,13 +2153,13 @@ textarea::placeholder {
   background: linear-gradient(135deg, rgba(79, 140, 255, 0.18), rgba(143, 209, 158, 0.1));
 }
 
-/* Brighter green surfaces keep the large controls distinct from their cards. */
+/* Light surfaces and restrained accents keep each action easy to distinguish. */
 .hero-card,
 .form-card,
 .voice-modal-card {
-  background: rgba(53, 80, 61, 0.97);
-  border-color: rgba(220, 246, 220, 0.32);
-  color: var(--cream);
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #dbe4e7;
+  color: var(--ink);
 }
 
 .section-card,
@@ -2177,9 +2179,9 @@ textarea::placeholder {
 .attachment-item,
 .choice-card,
 .checkbox-item {
-  background: rgba(73, 107, 82, 0.96);
-  border-color: rgba(220, 246, 220, 0.35);
-  color: var(--cream);
+  background: #f8fafb;
+  border-color: #dce5e8;
+  color: var(--ink);
 }
 
 .section-date,
@@ -2190,14 +2192,14 @@ textarea::placeholder {
 .section-hours,
 .section-attachments {
   background:
-    radial-gradient(circle at top right, rgba(180, 246, 184, 0.16), transparent 38%),
-    rgba(73, 107, 82, 0.96);
+    radial-gradient(circle at top right, rgba(218, 235, 246, 0.72), transparent 40%),
+    #f8fafb;
 }
 
 .action-button {
-  background: linear-gradient(135deg, #53775d, #3e6049);
-  color: var(--cream);
-  box-shadow: inset 0 0 0 1px rgba(220, 246, 220, 0.35);
+  background: linear-gradient(135deg, #fffaf3, #f7eee3);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px #e6ded4;
 }
 
 .action-button.primary,
@@ -2205,9 +2207,9 @@ textarea::placeholder {
 .mic-button,
 .analysis-button,
 .voice-stop-button {
-  background: linear-gradient(135deg, #c9f5c6, #96dca4);
-  color: var(--forest);
-  box-shadow: 0 16px 28px rgba(10, 45, 21, 0.24);
+  background: linear-gradient(135deg, #d9edf7, #b9d8ea);
+  color: #17394d;
+  box-shadow: 0 14px 26px rgba(47, 99, 125, 0.16);
 }
 
 .back-button,
@@ -2216,19 +2218,19 @@ textarea::placeholder {
 .ticket-open-link,
 .ticket-site-pill,
 .session-pill {
-  background: rgba(211, 249, 207, 0.2);
-  color: var(--cream);
-  border-color: rgba(220, 246, 220, 0.34);
+  background: #edf3f5;
+  color: var(--ink);
+  border-color: #d7e3e7;
 }
 
 .wizard-progress,
 .hours-location-bar {
-  background: rgba(234, 223, 206, 0.16);
+  background: #e8eef0;
 }
 
 .wizard-progress-bar,
 .hours-location-fill {
-  background: linear-gradient(135deg, var(--sage), var(--cream));
+  background: linear-gradient(135deg, #8ebdcc, #4a8fa4);
 }
 
 input,
@@ -2237,35 +2239,35 @@ textarea,
 #ticket-site-filter,
 #ticket-status-filter,
 #day-ticket-status-filter {
-  background: #223b2b;
-  color: var(--cream);
-  border-color: rgba(220, 246, 220, 0.48);
+  background: #ffffff;
+  color: var(--ink);
+  border-color: #b9cbd2;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: rgba(234, 223, 206, 0.58);
+  color: #647982;
 }
 
 .ticket-card {
   background:
-    linear-gradient(180deg, #4d6f56, #385740);
-  border-color: rgba(220, 246, 220, 0.34);
-  box-shadow: 0 18px 34px rgba(10, 39, 20, 0.25);
+    linear-gradient(180deg, #f1f7fa, #e7f0f4);
+  border-color: #cbdfe7;
+  box-shadow: 0 14px 28px rgba(41, 79, 100, 0.1);
 }
 
 .ticket-card-compact {
   background:
-    linear-gradient(180deg, #eaf7dc, #b8e1b1);
-  border-color: rgba(230, 255, 223, 0.8);
-  color: var(--forest);
+    linear-gradient(180deg, #f1f8f3, #e1eee5);
+  border-color: #c8dfcf;
+  color: var(--ink);
 }
 
 .ticket-card-attention {
   background:
-    linear-gradient(180deg, #a74c46, #76302e);
-  border-color: rgba(255, 214, 207, 0.45);
-  box-shadow: 0 18px 34px rgba(68, 19, 16, 0.32);
+    linear-gradient(180deg, #fff2ef, #fce7e2);
+  border-color: #e6beb4;
+  box-shadow: 0 14px 28px rgba(122, 64, 55, 0.1);
 }
 
 .ticket-card-compact .ticket-status-pill,
@@ -2274,26 +2276,26 @@ textarea::placeholder {
 .ticket-card-compact .ticket-site-pill,
 .ticket-card-compact .ticket-number-pill,
 .ticket-card-compact .ticket-description {
-  color: var(--forest);
+  color: var(--ink);
 }
 
 .ticket-number-pill,
 .ticket-selected-button {
-  background: rgba(243, 236, 223, 0.22);
-  color: var(--cream);
-  border-color: rgba(243, 236, 223, 0.38);
+  background: #e4eff4;
+  color: #234b61;
+  border-color: #bcd4df;
 }
 
 .ticket-status-pill {
-  background: rgba(114, 129, 112, 0.24);
-  color: var(--cream);
-  border-color: rgba(234, 223, 206, 0.2);
+  background: #edf1f3;
+  color: var(--ink);
+  border-color: #d4e0e4;
 }
 
 .ticket-actions-button,
 .ticket-filter-toggle {
-  background: linear-gradient(135deg, #326a48, #27513a);
-  color: var(--cream);
+  background: linear-gradient(135deg, #d9edf7, #b9d8ea);
+  color: #17394d;
 }
 
 .archive-button,
@@ -2301,32 +2303,151 @@ textarea::placeholder {
 .ticket-cancel-button,
 .clear-button,
 .ticket-return-button {
-  background: linear-gradient(135deg, #294a34, #315c40);
-  color: var(--cream);
-  border: 1px solid rgba(220, 246, 220, 0.34);
+  background: linear-gradient(135deg, #fffaf3, #f7eee3);
+  color: var(--ink);
+  border: 1px solid #e6ded4;
 }
 
 .hours-summary-card,
 .ticket-group > h3 {
-  background: linear-gradient(135deg, rgba(131, 205, 147, 0.36), rgba(234, 250, 214, 0.15));
-  border-color: rgba(220, 246, 220, 0.36);
-  color: var(--cream);
+  background: linear-gradient(135deg, #e4f1f6, #f7faf9);
+  border-color: #cbdee6;
+  color: var(--ink);
 }
 
 .hours-location-pie-center {
-  background: #223b2b;
-  color: var(--cream);
+  background: #ffffff;
+  color: var(--ink);
 }
 
 .developer-credit {
-  background: #192c20;
-  color: var(--cream);
-  border: 1px solid rgba(234, 223, 206, 0.18);
+  background: #202e36;
+  color: #ffffff;
+  border: 1px solid #202e36;
 }
 
 .developer-label,
 .developer-link {
-  color: var(--cream);
+  color: #ffffff;
+}
+
+.developer-link {
+  color: #8fc7ff;
+}
+
+.saved-panel {
+  background: #f1f6f8;
+  color: var(--ink);
+  border: 1px solid #d7e5ea;
+}
+
+.submit-button:disabled {
+  background: #e6ebed;
+  color: #5c6b72;
+}
+
+.save-status.success {
+  background: #e5f4e8;
+  color: #245b3c;
+}
+
+.save-status.warning {
+  background: #fff1d9;
+  color: #6a4a18;
+}
+
+.save-status.error {
+  background: #fce8e5;
+  color: #8b3732;
+}
+
+.receipt-viewer {
+  color: #ffffff;
+}
+
+.receipt-viewer .back-button {
+  background: #edf2f5;
+  color: #26343b;
+}
+
+.schedule-calendar-legend-swatch,
+.schedule-calendar-legend-swatch.is-past,
+.schedule-calendar-day.is-past {
+  background: #e3e9eb;
+  border-color: #cbd6da;
+}
+
+.schedule-calendar-legend-swatch.is-open,
+.schedule-calendar-day:not(.is-past):not(.is-scheduled):not(.is-selected):not(.is-outside-month) {
+  background: #fff8eb;
+  border-color: #eadbc0;
+}
+
+.schedule-calendar-legend-swatch.is-scheduled,
+.schedule-calendar-day.is-scheduled {
+  background: #e2f2e8;
+  border-color: #b9d9c5;
+}
+
+.schedule-calendar-legend-swatch.is-selected,
+.schedule-calendar-day.is-selected {
+  background: #d9eaf6;
+  border-color: #4284ae;
+}
+
+.schedule-calendar-day,
+.schedule-calendar-day.is-outside-month {
+  background: #f6f8f9;
+  border-color: #d7e1e5;
+  color: var(--ink);
+}
+
+.schedule-calendar-day strong,
+.schedule-calendar-day span,
+.schedule-calendar-day:not(.is-past):not(.is-scheduled):not(.is-selected):not(.is-outside-month) strong,
+.schedule-calendar-day:not(.is-past):not(.is-scheduled):not(.is-selected):not(.is-outside-month) span,
+.schedule-calendar-weekdays {
+  color: var(--ink);
+}
+
+.schedule-page-floating {
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #d5e1e5;
+  box-shadow: 0 10px 24px rgba(43, 68, 80, 0.14);
+}
+
+.schedule-page-select select,
+.schedule-page-floating .back-button {
+  background: #edf3f6;
+  color: var(--ink);
+  border-color: #cfdee5;
+}
+
+.schedule-page-floating .submit-button {
+  background: #c9e4f1;
+  color: #17394d;
+}
+
+.schedule-page-floating .submit-button:disabled,
+.schedule-page-floating .back-button:disabled {
+  background: #e8edef;
+  color: #5c6b72;
+  border-color: #d8e2e5;
+}
+
+.schedule-ticket-card.schedule-ticket-card-variant-0 {
+  background: #eaf5f9;
+  border-color: #bddbe6;
+}
+
+.schedule-ticket-card.schedule-ticket-card-variant-1 {
+  background: #fff5e8;
+  border-color: #ead8b9;
+}
+
+.schedule-ticket-card.schedule-ticket-card-variant-2 {
+  background: #f1effa;
+  border-color: #d7d1ec;
 }
 
 .section-card .helper-text,
@@ -2374,7 +2495,7 @@ textarea::placeholder {
 .entry-pill,
 .ticket-number-pill,
 .ticket-site-pill {
-  color: var(--cream);
+  color: var(--ink);
 }
 
 .hidden {
