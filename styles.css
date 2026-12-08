@@ -1,20 +1,20 @@
 :root {
-  --bg: #151916;
-  --panel: rgba(54, 59, 52, 0.96);
-  --panel-strong: #363b34;
-  --ink: #f3ecdf;
-  --muted: #d2d6ca;
-  --accent: #728170;
-  --accent-deep: #f3ecdf;
-  --cream: #f3ecdf;
-  --forest: #151916;
-  --moss: #363b34;
-  --sage: #728170;
-  --line: rgba(234, 223, 206, 0.2);
+  --bg: #1b3225;
+  --panel: rgba(53, 80, 61, 0.97);
+  --panel-strong: #496b52;
+  --ink: #fbf8ec;
+  --muted: #e1eadc;
+  --accent: #a8e6ad;
+  --accent-deep: #bff1bd;
+  --cream: #fbf8ec;
+  --forest: #183326;
+  --moss: #315b40;
+  --sage: #82c995;
+  --line: rgba(220, 246, 220, 0.3);
   --surface-ink: #111611;
   --surface-muted: #4d564d;
   --surface-soft: #dcd3c3;
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+  --shadow: 0 24px 60px rgba(5, 23, 12, 0.27);
   --radius-xl: 28px;
   --radius-lg: 18px;
   --radius-md: 12px;
@@ -29,9 +29,9 @@ html {
   min-height: 100%;
   background-color: var(--bg);
   background:
-    radial-gradient(circle at top left, rgba(114, 129, 112, 0.28), transparent 30%),
-    radial-gradient(circle at 85% 20%, rgba(234, 223, 206, 0.1), transparent 24%),
-    linear-gradient(180deg, #151916 0%, #0d110e 100%);
+    radial-gradient(circle at top left, rgba(142, 219, 151, 0.25), transparent 34%),
+    radial-gradient(circle at 85% 20%, rgba(243, 238, 210, 0.13), transparent 27%),
+    linear-gradient(180deg, #294b35 0%, #1b3225 100%);
 }
 
 body {
@@ -43,9 +43,9 @@ body {
   color: var(--ink);
   background-color: var(--bg);
   background:
-    radial-gradient(circle at top left, rgba(114, 129, 112, 0.28), transparent 30%),
-    radial-gradient(circle at 85% 20%, rgba(234, 223, 206, 0.1), transparent 24%),
-    linear-gradient(180deg, #151916 0%, #0d110e 100%);
+    radial-gradient(circle at top left, rgba(142, 219, 151, 0.25), transparent 34%),
+    radial-gradient(circle at 85% 20%, rgba(243, 238, 210, 0.13), transparent 27%),
+    linear-gradient(180deg, #294b35 0%, #1b3225 100%);
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -57,9 +57,9 @@ body::before {
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at top left, rgba(114, 129, 112, 0.28), transparent 30%),
-    radial-gradient(circle at 85% 20%, rgba(234, 223, 206, 0.1), transparent 24%),
-    linear-gradient(180deg, #151916 0%, #0d110e 100%);
+    radial-gradient(circle at top left, rgba(142, 219, 151, 0.25), transparent 34%),
+    radial-gradient(circle at 85% 20%, rgba(243, 238, 210, 0.13), transparent 27%),
+    linear-gradient(180deg, #294b35 0%, #1b3225 100%);
   pointer-events: none;
   z-index: -1;
 }
@@ -1683,21 +1683,21 @@ body.receipt-viewer-open {
 }
 
 .schedule-calendar-legend-swatch.is-past {
-  background: linear-gradient(180deg, rgba(118, 121, 116, 0.95), rgba(100, 103, 99, 0.95));
+  background: linear-gradient(180deg, #607765, #4c6352);
 }
 
 .schedule-calendar-legend-swatch.is-open {
-  background: linear-gradient(180deg, rgba(234, 231, 224, 0.98), rgba(221, 216, 206, 0.98));
-  border-color: rgba(243, 236, 223, 0.4);
+  background: linear-gradient(180deg, #f0f9e8, #d7ecd0);
+  border-color: rgba(230, 255, 223, 0.72);
 }
 
 .schedule-calendar-legend-swatch.is-scheduled {
-  background: linear-gradient(180deg, rgba(94, 112, 90, 0.98), rgba(66, 79, 63, 0.98));
-  border-color: rgba(203, 220, 197, 0.34);
+  background: linear-gradient(180deg, #5b8667, #416c50);
+  border-color: rgba(220, 246, 220, 0.5);
 }
 
 .schedule-calendar-legend-swatch.is-selected {
-  background: linear-gradient(180deg, rgba(82, 92, 85, 0.98), rgba(60, 69, 63, 0.98));
+  background: linear-gradient(180deg, #3e7253, #2d5b42);
   border-color: #2d84ff;
   box-shadow: 0 0 0 3px rgba(45, 132, 255, 0.18);
 }
@@ -1728,8 +1728,8 @@ body.receipt-viewer-open {
   min-height: 116px;
   padding: 14px 10px;
   border-radius: var(--radius-lg);
-  border: 2px solid rgba(243, 236, 223, 0.14);
-  background: linear-gradient(180deg, rgba(56, 62, 56, 0.98), rgba(42, 47, 42, 0.98));
+  border: 2px solid rgba(220, 246, 220, 0.3);
+  background: linear-gradient(180deg, #4b7055, #385b43);
   color: var(--cream);
   text-align: left;
   cursor: pointer;
@@ -1749,40 +1749,40 @@ body.receipt-viewer-open {
 }
 
 .schedule-calendar-day.is-scheduled {
-  background: linear-gradient(180deg, rgba(94, 112, 90, 0.98), rgba(66, 79, 63, 0.98));
-  border-color: rgba(203, 220, 197, 0.34);
+  background: linear-gradient(180deg, #5b8667, #416c50);
+  border-color: rgba(220, 246, 220, 0.5);
 }
 
 .schedule-calendar-day.is-selected {
   border-color: #2d84ff;
-  background: linear-gradient(180deg, rgba(82, 92, 85, 0.98), rgba(60, 69, 63, 0.98));
+  background: linear-gradient(180deg, #3e7253, #2d5b42);
   box-shadow:
     0 0 0 4px rgba(45, 132, 255, 0.22),
     0 14px 26px rgba(13, 22, 18, 0.24);
 }
 
 .schedule-calendar-day.is-outside-month {
-  opacity: 0.62;
-  background: linear-gradient(180deg, rgba(82, 84, 80, 0.9), rgba(65, 67, 63, 0.9));
+  opacity: 0.75;
+  background: linear-gradient(180deg, #455c49, #354d3b);
 }
 
 .schedule-calendar-day.is-past {
-  background: linear-gradient(180deg, rgba(118, 121, 116, 0.95), rgba(100, 103, 99, 0.95));
-  border-color: rgba(243, 236, 223, 0.1);
+  background: linear-gradient(180deg, #607765, #4c6352);
+  border-color: rgba(220, 246, 220, 0.22);
 }
 
 .schedule-calendar-day:not(.is-past):not(.is-scheduled):not(.is-selected):not(.is-outside-month) {
-  background: linear-gradient(180deg, rgba(234, 231, 224, 0.98), rgba(221, 216, 206, 0.98));
-  border-color: rgba(243, 236, 223, 0.4);
+  background: linear-gradient(180deg, #f0f9e8, #d7ecd0);
+  border-color: rgba(230, 255, 223, 0.72);
   color: #243026;
 }
 
 .schedule-calendar-day:not(.is-past):not(.is-scheduled):not(.is-selected):not(.is-outside-month) strong {
-  color: #c9a66b;
+  color: #284335;
 }
 
 .schedule-calendar-day:not(.is-past):not(.is-scheduled):not(.is-selected):not(.is-outside-month) span {
-  color: #7f8d7f;
+  color: #3e5b47;
 }
 
 .schedule-page-floating {
@@ -1793,9 +1793,9 @@ body.receipt-viewer-open {
   gap: 6px;
   padding: 8px 10px;
   border-radius: var(--radius-lg);
-  background: rgba(24, 28, 25, 0.98);
-  border: 1px solid rgba(243, 236, 223, 0.14);
-  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.24);
+  background: rgba(43, 79, 54, 0.98);
+  border: 1px solid rgba(220, 246, 220, 0.4);
+  box-shadow: 0 14px 24px rgba(8, 35, 17, 0.22);
 }
 
 .schedule-page-toolbar {
@@ -1820,9 +1820,9 @@ body.receipt-viewer-open {
   min-height: 56px;
   font-size: 1.05rem;
   text-align: center;
-  background: #101411;
+  background: #203a2a;
   color: var(--cream);
-  border-color: rgba(243, 236, 223, 0.24);
+  border-color: rgba(220, 246, 220, 0.48);
 }
 
 .schedule-page-status {
@@ -1841,20 +1841,20 @@ body.receipt-viewer-open {
 
 .schedule-ticket-card.schedule-ticket-card-variant-0 {
   background:
-    linear-gradient(180deg, rgba(62, 77, 65, 0.98), rgba(43, 56, 46, 0.98));
-  border-color: rgba(196, 224, 199, 0.3);
+    linear-gradient(180deg, #527b5e, #3a6248);
+  border-color: rgba(196, 238, 199, 0.45);
 }
 
 .schedule-ticket-card.schedule-ticket-card-variant-1 {
   background:
-    linear-gradient(180deg, rgba(80, 72, 52, 0.98), rgba(58, 50, 35, 0.98));
-  border-color: rgba(234, 212, 171, 0.28);
+    linear-gradient(180deg, #796b48, #5f5438);
+  border-color: rgba(245, 224, 180, 0.42);
 }
 
 .schedule-ticket-card.schedule-ticket-card-variant-2 {
   background:
-    linear-gradient(180deg, rgba(62, 70, 84, 0.98), rgba(42, 48, 60, 0.98));
-  border-color: rgba(184, 204, 234, 0.28);
+    linear-gradient(180deg, #536b7e, #3d5365);
+  border-color: rgba(190, 219, 247, 0.42);
 }
 
 .schedule-task-card {
@@ -1890,21 +1890,21 @@ body.receipt-viewer-open {
 }
 
 .schedule-page-floating .back-button {
-  background: #202620;
+  background: #426d4d;
   color: var(--cream);
 }
 
 .schedule-page-floating .submit-button {
-  background: linear-gradient(135deg, #e7dcc8, #d5c7b0);
-  color: #111611;
+  background: linear-gradient(135deg, #c9f5c6, #96dca4);
+  color: var(--forest);
   box-shadow: none;
 }
 
 .schedule-page-floating .submit-button:disabled,
 .schedule-page-floating .back-button:disabled {
-  background: #2a302b;
-  color: rgba(243, 236, 223, 0.5);
-  border-color: rgba(243, 236, 223, 0.1);
+  background: #34523c;
+  color: rgba(251, 248, 236, 0.72);
+  border-color: rgba(220, 246, 220, 0.22);
   opacity: 1;
 }
 
@@ -2151,9 +2151,15 @@ textarea::placeholder {
   background: linear-gradient(135deg, rgba(79, 140, 255, 0.18), rgba(143, 209, 158, 0.1));
 }
 
-/* Final palette pass based on the four-color brand sample. */
+/* Brighter green surfaces keep the large controls distinct from their cards. */
 .hero-card,
 .form-card,
+.voice-modal-card {
+  background: rgba(53, 80, 61, 0.97);
+  border-color: rgba(220, 246, 220, 0.32);
+  color: var(--cream);
+}
+
 .section-card,
 .field-set,
 .settings-card,
@@ -2166,14 +2172,13 @@ textarea::placeholder {
 .ticket-actions-inline,
 .selected-ticket-summary,
 .ticket-selected-actions,
-.voice-modal-card,
 .receipt-analysis-output,
 .empty-state,
 .attachment-item,
 .choice-card,
 .checkbox-item {
-  background: rgba(54, 59, 52, 0.96);
-  border-color: rgba(234, 223, 206, 0.22);
+  background: rgba(73, 107, 82, 0.96);
+  border-color: rgba(220, 246, 220, 0.35);
   color: var(--cream);
 }
 
@@ -2185,14 +2190,14 @@ textarea::placeholder {
 .section-hours,
 .section-attachments {
   background:
-    radial-gradient(circle at top right, rgba(234, 223, 206, 0.1), transparent 34%),
-    rgba(54, 59, 52, 0.96);
+    radial-gradient(circle at top right, rgba(180, 246, 184, 0.16), transparent 38%),
+    rgba(73, 107, 82, 0.96);
 }
 
 .action-button {
-  background: linear-gradient(135deg, #363b34, #2a2f29);
+  background: linear-gradient(135deg, #53775d, #3e6049);
   color: var(--cream);
-  box-shadow: inset 0 0 0 1px rgba(234, 223, 206, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(220, 246, 220, 0.35);
 }
 
 .action-button.primary,
@@ -2200,9 +2205,9 @@ textarea::placeholder {
 .mic-button,
 .analysis-button,
 .voice-stop-button {
-  background: linear-gradient(135deg, var(--cream), #cfc4b2);
+  background: linear-gradient(135deg, #c9f5c6, #96dca4);
   color: var(--forest);
-  box-shadow: 0 22px 34px rgba(21, 25, 22, 0.28);
+  box-shadow: 0 16px 28px rgba(10, 45, 21, 0.24);
 }
 
 .back-button,
@@ -2211,9 +2216,9 @@ textarea::placeholder {
 .ticket-open-link,
 .ticket-site-pill,
 .session-pill {
-  background: rgba(243, 236, 223, 0.18);
+  background: rgba(211, 249, 207, 0.2);
   color: var(--cream);
-  border-color: rgba(243, 236, 223, 0.28);
+  border-color: rgba(220, 246, 220, 0.34);
 }
 
 .wizard-progress,
@@ -2232,9 +2237,9 @@ textarea,
 #ticket-site-filter,
 #ticket-status-filter,
 #day-ticket-status-filter {
-  background: #151916;
+  background: #223b2b;
   color: var(--cream);
-  border-color: rgba(234, 223, 206, 0.32);
+  border-color: rgba(220, 246, 220, 0.48);
 }
 
 input::placeholder,
@@ -2244,23 +2249,23 @@ textarea::placeholder {
 
 .ticket-card {
   background:
-    linear-gradient(180deg, rgba(54, 59, 52, 0.98), rgba(21, 25, 22, 0.98));
-  border-color: rgba(234, 223, 206, 0.22);
-  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.34);
+    linear-gradient(180deg, #4d6f56, #385740);
+  border-color: rgba(220, 246, 220, 0.34);
+  box-shadow: 0 18px 34px rgba(10, 39, 20, 0.25);
 }
 
 .ticket-card-compact {
   background:
-    linear-gradient(180deg, #eadfce, #a9b69e);
-  border-color: rgba(234, 223, 206, 0.64);
+    linear-gradient(180deg, #eaf7dc, #b8e1b1);
+  border-color: rgba(230, 255, 223, 0.8);
   color: var(--forest);
 }
 
 .ticket-card-attention {
   background:
-    linear-gradient(180deg, #7e342d, #4f1d19);
-  border-color: rgba(234, 223, 206, 0.3);
-  box-shadow: 0 18px 34px rgba(48, 10, 8, 0.46);
+    linear-gradient(180deg, #a74c46, #76302e);
+  border-color: rgba(255, 214, 207, 0.45);
+  box-shadow: 0 18px 34px rgba(68, 19, 16, 0.32);
 }
 
 .ticket-card-compact .ticket-status-pill,
@@ -2287,7 +2292,7 @@ textarea::placeholder {
 
 .ticket-actions-button,
 .ticket-filter-toggle {
-  background: linear-gradient(135deg, var(--sage), var(--moss));
+  background: linear-gradient(135deg, #326a48, #27513a);
   color: var(--cream);
 }
 
@@ -2296,25 +2301,25 @@ textarea::placeholder {
 .ticket-cancel-button,
 .clear-button,
 .ticket-return-button {
-  background: linear-gradient(135deg, #151916, #363b34);
+  background: linear-gradient(135deg, #294a34, #315c40);
   color: var(--cream);
-  border: 1px solid rgba(234, 223, 206, 0.2);
+  border: 1px solid rgba(220, 246, 220, 0.34);
 }
 
 .hours-summary-card,
 .ticket-group > h3 {
-  background: linear-gradient(135deg, rgba(114, 129, 112, 0.36), rgba(234, 223, 206, 0.12));
-  border-color: rgba(234, 223, 206, 0.22);
+  background: linear-gradient(135deg, rgba(131, 205, 147, 0.36), rgba(234, 250, 214, 0.15));
+  border-color: rgba(220, 246, 220, 0.36);
   color: var(--cream);
 }
 
 .hours-location-pie-center {
-  background: #151916;
+  background: #223b2b;
   color: var(--cream);
 }
 
 .developer-credit {
-  background: #151916;
+  background: #192c20;
   color: var(--cream);
   border: 1px solid rgba(234, 223, 206, 0.18);
 }
